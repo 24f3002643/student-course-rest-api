@@ -24,6 +24,15 @@ RESTful API built using Flask-RESTful and SQLAlchemy to manage students, courses
 
 ---
 
+## Database
+
+- Uses SQLite (`api_database.sqlite3`)
+- Database file is not included in the repository
+- Database tables are automatically created on first run
+- Requires Python with built-in SQLite support (default in most installations)
+
+---
+
 ## API Endpoints
 
 ### Course
@@ -60,7 +69,7 @@ RESTful API built using Flask-RESTful and SQLAlchemy to manage students, courses
 ## Installation and Setup
 
 ```bash
-git clone https://github.com/yourusername/student-course-rest-api.git
+git clone https://github.com/24f3002643/student-course-rest-api
 cd student-course-rest-api
 
 python3 -m venv venv
@@ -74,3 +83,19 @@ venv\Scripts\activate
 pip install -r requirements.txt
 
 python app.py
+```
+
+API runs on: http://127.0.0.1:5000/
+
+---
+
+## Error Handling
+
+- Custom error responses with structured JSON
+- Example error codes:
+  - `COURSE001` → Course name required
+  - `COURSE002` → Course code required
+  - `STUDENT001` → Roll number required
+  - `STUDENT002` → First name required
+  - `ENROLLMENT001` → Course does not exist
+  - `ENROLLMENT002` → Student does not exist
